@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Sand Martin - Redesign Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #1a3c34;
+  --secondary: #c8a96e;
+  --accent: #d4442a;
+  --dark: #2d2d2d;
+  --light: #fafaf8;
+  --gray: #888;
+}
+html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; color: var(--dark); }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+body { overflow-x: hidden; }
+
+/* ========== NAV ========== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px clamp(20px, 5vw, 60px);
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+  padding-top: 14px; padding-bottom: 14px;
+}
+nav .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  color: #fff; letter-spacing: 1px;
+  transition: color 0.4s; z-index: 101;
+}
+nav.scrolled .logo { color: var(--primary); }
+nav .nav-links { display: flex; gap: 28px; align-items: center; }
+nav .nav-links a {
+  color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px;
+  font-weight: 500; letter-spacing: 0.5px; transition: color 0.3s;
+  text-transform: uppercase;
+}
+nav.scrolled .nav-links a { color: var(--dark); }
+nav .nav-links a:hover { color: var(--secondary); }
+nav .btn-reserve {
+  background: var(--secondary); color: #fff !important; padding: 10px 24px;
+  border-radius: 4px; font-weight: 600; letter-spacing: 1px;
+  transition: background 0.3s, transform 0.2s;
+}
+nav .btn-reserve:hover { background: #b8963e; transform: translateY(-1px); }
+nav .lang { font-size: 13px; color: rgba(255,255,255,0.6); cursor: pointer; }
+nav.scrolled .lang { color: var(--gray); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; z-index: 101; background: none; border: none; padding: 8px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px; background: #fff;
+  transition: all 0.3s;
+}
+nav.scrolled .hamburger span { background: var(--dark); }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.hamburger.active span { background: #fff !important; }
+
+/* Mobile menu overlay */
+.mobile-menu {
+  display: none; position: fixed; inset: 0; z-index: 99;
+  background: var(--primary);
+  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+}
+.mobile-menu.active { display: flex; }
+.mobile-menu a {
+  color: #fff; text-decoration: none; font-size: 20px;
+  font-family: 'Playfair Display', serif; letter-spacing: 1px;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--secondary); }
+.mobile-menu .btn-reserve-mobile {
+  margin-top: 16px; background: var(--secondary); color: #fff;
+  padding: 14px 40px; border-radius: 4px; font-family: 'Inter', sans-serif;
+  font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 2px;
+}
+
+/* ========== HERO ========== */
+.hero {
+  height: 100vh; min-height: 600px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=1920&q=80') center/cover;
+  transform: scale(1.05);
+  transition: transform 8s ease;
+  filter: brightness(0.55);
+}
+.hero:hover .hero-bg { transform: scale(1.0); }
+.hero-content {
+  position: relative; z-index: 2; text-align: center; color: #fff;
+  max-width: 800px; padding: 0 24px; width: 100%;
+}
+.hero-label {
+  font-size: clamp(11px, 1.5vw, 14px); letter-spacing: 6px; text-transform: uppercase;
+  color: var(--secondary); margin-bottom: 20px; font-weight: 500;
+}
+.hero h1 {
+  font-size: clamp(32px, 6vw, 72px); font-weight: 700;
+  line-height: 1.1; margin-bottom: 16px;
+}
+.hero p {
+  font-size: clamp(14px, 2vw, 18px); color: rgba(255,255,255,0.8); font-weight: 300;
+  max-width: 500px; margin: 0 auto 40px;
+}
+.booking-bar {
+  display: flex; background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px); border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  overflow: hidden; max-width: 700px; margin: 0 auto;
+}
+.booking-bar .field {
+  flex: 1; padding: 16px 20px; text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.booking-bar .field:last-of-type { border-right: none; }
+.booking-bar label {
+  display: block; font-size: 10px; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--secondary); margin-bottom: 6px; font-weight: 500;
+}
+.booking-bar input {
+  background: none; border: none; color: #fff; font-size: 14px;
+  font-family: 'Inter', sans-serif; width: 100%; outline: none;
+}
+.booking-bar input::placeholder { color: rgba(255,255,255,0.5); }
+.booking-bar .btn-book {
+  background: var(--secondary); color: #fff; border: none;
+  padding: 16px 28px; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-transform: uppercase; letter-spacing: 2px;
+  font-family: 'Inter', sans-serif; white-space: nowrap;
+  transition: background 0.3s;
+}
+.booking-bar .btn-book:hover { background: #b8963e; }
+.scroll-hint {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  animation: bounce 2s infinite;
+}
+.scroll-hint span {
+  display: block; width: 24px; height: 24px;
+  border-right: 2px solid rgba(255,255,255,0.4);
+  border-bottom: 2px solid rgba(255,255,255,0.4);
+  transform: rotate(45deg);
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ========== ABOUT ========== */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 70vh; overflow: hidden;
+}
+.about-img {
+  background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=960&q=80') center/cover;
+  min-height: 400px; position: relative;
+}
+.about-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 80%, var(--light));
+}
+.about-text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(32px, 6vw, 80px) clamp(24px, 5vw, 80px);
+  background: var(--light);
+}
+.about-text .label {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--secondary); margin-bottom: 16px; font-weight: 500;
+}
+.about-text h2 {
+  font-size: clamp(26px, 3.5vw, 38px); color: var(--primary); margin-bottom: 20px;
+  line-height: 1.2;
+}
+.about-text p {
+  font-size: clamp(14px, 1.5vw, 16px); line-height: 1.8; color: #555; margin-bottom: 40px;
+  max-width: 460px;
+}
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.stat { text-align: center; }
+.stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3vw, 36px); font-weight: 700; color: var(--primary);
+  line-height: 1;
+}
+.stat .unit {
+  font-size: 11px; color: var(--gray); text-transform: uppercase;
+  letter-spacing: 2px; margin-top: 6px;
+}
+
+/* ========== SECTIONS COMMON ========== */
+.section-padding {
+  padding: clamp(60px, 8vw, 100px) clamp(16px, 5vw, 60px);
+}
+.section-label {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--secondary); margin-bottom: 12px; text-align: center; font-weight: 500;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 38px); color: var(--primary); text-align: center;
+  margin-bottom: clamp(32px, 5vw, 60px);
+}
+
+/* ========== ROOMS ========== */
+.rooms { background: #fff; }
+.rooms-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 1200px; margin: 0 auto;
+}
+.room-card {
+  border-radius: 8px; overflow: hidden;
+  cursor: pointer; background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.room-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.room-img { overflow: hidden; }
+.room-card img {
+  width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block;
+  transition: transform 0.6s;
+}
+.room-card:hover img { transform: scale(1.08); }
+.room-card .room-info { padding: clamp(16px, 2vw, 24px); }
+.room-card h3 {
+  font-size: clamp(16px, 1.5vw, 18px); color: var(--primary); margin-bottom: 8px;
+}
+.room-card p { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 16px; }
+.room-card .room-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.room-card .price { font-size: 14px; color: var(--dark); }
+.room-card .price strong {
+  font-size: clamp(18px, 2vw, 22px); color: var(--primary); font-family: 'Playfair Display', serif;
+}
+.room-card .btn-detail {
+  font-size: 13px; color: var(--secondary); text-decoration: none;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+  transition: color 0.3s;
+}
+.room-card .btn-detail:hover { color: var(--primary); }
+
+/* ========== EXPERIENCES ========== */
+.experiences { background: var(--light); }
+.exp-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 1200px; margin: 0 auto;
+}
+.exp-card {
+  position: relative; border-radius: 8px; overflow: hidden;
+  cursor: pointer; background: var(--primary);
+  aspect-ratio: 3/4;
+}
+.exp-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s; display: block;
+}
+.exp-card:hover img { transform: scale(1.08); }
+.exp-card .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,60,52,0.85) 0%, transparent 60%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(20px, 3vw, 32px); color: #fff;
+}
+.exp-card .overlay h3 { font-size: clamp(20px, 2.5vw, 24px); margin-bottom: 8px; }
+.exp-card .overlay p { font-size: 14px; color: rgba(255,255,255,0.75); font-weight: 300; }
+
+/* ========== AMENITIES ========== */
+.amenities { background: #fff; }
+.amenities-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  max-width: 900px; margin: 0 auto;
+}
+.amenity { text-align: center; padding: 20px 12px; }
+.amenity svg {
+  width: 36px; height: 36px; stroke: var(--secondary);
+  margin-bottom: 12px;
+}
+.amenity span {
+  display: block; font-size: 13px; color: var(--dark);
+  font-weight: 500; letter-spacing: 0.5px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--primary); color: rgba(255,255,255,0.7);
+  padding: clamp(48px, 6vw, 80px) clamp(16px, 5vw, 60px) 40px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: clamp(24px, 4vw, 60px); max-width: 1200px; margin: 0 auto;
+}
+footer h4 {
+  color: var(--secondary); font-size: 13px; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 16px;
+  font-family: 'Inter', sans-serif; font-weight: 600;
+}
+footer p, footer a { font-size: 14px; line-height: 2; color: rgba(255,255,255,0.6); text-decoration: none; }
+footer a:hover { color: var(--secondary); }
+footer .footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; color: #fff; margin-bottom: 16px;
+}
+footer .footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 48px; padding-top: 24px; text-align: center;
+  font-size: 13px; color: rgba(255,255,255,0.3);
+  max-width: 1200px; margin-left: auto; margin-right: auto;
+}
+footer ul { list-style: none; }
+footer ul a { display: block; }
+.newsletter-form { display: flex; gap: 0; margin-top: 8px; }
+.newsletter-form input {
+  flex: 1; min-width: 0; padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05); color: #fff;
+  font-size: 13px; border-radius: 4px 0 0 4px;
+  outline: none; font-family: 'Inter', sans-serif;
+}
+.newsletter-form button {
+  background: var(--secondary); color: #fff; border: none;
+  padding: 10px 18px; font-size: 13px; cursor: pointer;
+  border-radius: 0 4px 4px 0; font-family: 'Inter', sans-serif; font-weight: 600;
+  white-space: nowrap; transition: background 0.3s;
+}
+.newsletter-form button:hover { background: #b8963e; }
+
+/* ========== ANIMATIONS ========== */
+.fade-up {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ========== TABLET (max 1024px) ========== */
+@media (max-width: 1024px) {
+  nav .nav-links { gap: 20px; }
+  nav .nav-links a { font-size: 12px; }
+  .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+  .exp-grid .exp-card:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/9;
+    max-height: 360px;
+  }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ========== MOBILE (max 768px) ========== */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  nav .nav-links { display: none; }
+  nav.menu-open .logo { color: #fff !important; }
+
+  .hero { min-height: 100svh; }
+  .hero p { margin-bottom: 32px; }
+  .booking-bar { flex-direction: column; border-radius: 8px; }
+  .booking-bar .field {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 20px;
+  }
+  .booking-bar .field:last-of-type { border-bottom: none; }
+  .booking-bar .btn-book {
+    padding: 16px; border-radius: 0 0 8px 8px; width: 100%;
+  }
+
+  .about { grid-template-columns: 1fr; min-height: auto; }
+  .about-img { min-height: 280px; order: -1; }
+  .about-img::after { background: linear-gradient(to bottom, transparent 80%, var(--light)); }
+  .about-text { padding: 40px 24px; }
+  .stats { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat .num { font-size: 28px; }
+  .stat .unit { font-size: 10px; letter-spacing: 1px; }
+
+  .rooms-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .exp-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .exp-card { aspect-ratio: 4/3 !important; max-height: none !important; }
+  .amenities-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ========== SMALL MOBILE (max 480px) ========== */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 28px; }
+  .hero-label { font-size: 10px; letter-spacing: 4px; }
+  .hero p { font-size: 14px; }
+  .booking-bar .field { padding: 12px 16px; }
+  .booking-bar label { font-size: 9px; }
+  .booking-bar input { font-size: 13px; }
+
+  .about-text h2 { font-size: 24px; }
+  .about-text p { font-size: 14px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  .section-title { font-size: 26px; }
+  .room-card .room-info { padding: 16px; }
+
+  .amenity { padding: 16px 8px; }
+  .amenity svg { width: 30px; height: 30px; }
+  .amenity span { font-size: 12px; }
+  .exp-card .overlay { padding: 20px; }
+  .exp-card .overlay h3 { font-size: 20px; }
+}
+
+/* ========== LANDSCAPE PHONE ========== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 100vh; }
+  .hero h1 { font-size: 28px; }
+  .hero p { display: none; }
+  .booking-bar { flex-direction: row; }
+  .booking-bar .field { border-right: 1px solid rgba(255,255,255,0.1); border-bottom: none; padding: 10px 14px; }
+  .booking-bar .btn-book { border-radius: 0 8px 8px 0; width: auto; }
+  .scroll-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">Sand Martin</div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links">
+    <a href="#about">Hotel</a>
+    <a href="#rooms">Pokoje</a>
+    <a href="#experiences">Zážitky</a>
+    <a href="#">Restaurace</a>
+    <a href="#">Golf</a>
+    <a href="#">Kontakt</a>
+    <span class="lang">CZ | EN | DE</span>
+    <a href="#" class="btn-reserve">Rezervovat</a>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMenu()">Hotel</a>
+  <a href="#rooms" onclick="closeMenu()">Pokoje</a>
+  <a href="#experiences" onclick="closeMenu()">Zážitky</a>
+  <a href="#">Restaurace</a>
+  <a href="#">Golf</a>
+  <a href="#">Kontakt</a>
+  <a href="#" class="btn-reserve-mobile">Rezervovat</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label">Golf Resort & Spa</div>
+    <h1>Kde se golf potkává s luxusem</h1>
+    <p>Čtyřhvězdičkový hotel na golfovém hřišti, 5 km od centra Mladé Boleslavi</p>
+    <div class="booking-bar">
+      <div class="field">
+        <label>Příjezd</label>
+        <input type="text" placeholder="28. 03. 2026">
+      </div>
+      <div class="field">
+        <label>Odjezd</label>
+        <input type="text" placeholder="30. 03. 2026">
+      </div>
+      <div class="field">
+        <label>Hosté</label>
+        <input type="text" placeholder="2 dospělí">
+      </div>
+      <button class="btn-book">Hledat</button>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img"></div>
+  <div class="about-text">
+    <div class="label fade-up">O hotelu</div>
+    <h2 class="fade-up">Váš osobní retreat uprostřed přírody</h2>
+    <p class="fade-up">Hotel Sand Martin je moderní čtyřhvězdičkový hotel přímo na golfovém hřišti. Každý pokoj nabízí nezapomenutelný výhled na ostrov obklopený jezírkem plným sladkovodních ryb.</p>
+    <div class="stats fade-up">
+      <div class="stat"><div class="num">40</div><div class="unit">Pokojů</div></div>
+      <div class="stat"><div class="num">4</div><div class="unit">Hvězdičky</div></div>
+      <div class="stat"><div class="num">18</div><div class="unit">Jamek</div></div>
+      <div class="stat"><div class="num">5</div><div class="unit">km od centra</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms section-padding" id="rooms">
+  <div class="section-label fade-up">Ubytování</div>
+  <h2 class="section-title fade-up">Pokoje & Suite</h2>
+  <div class="rooms-grid">
+    <div class="room-card fade-up">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80" alt="Dvouluzkovy pokoj" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3>Dvoulůžkový s balkónem</h3>
+        <p>Výhled na golfové hřiště, balkón, klimatizace, minibar</p>
+        <div class="room-footer">
+          <div class="price">od <strong>2 490</strong> Kč/noc</div>
+          <a href="#" class="btn-detail">Detail &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card fade-up">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Jednoluzkovy pokoj" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3>Jednolůžkový s terasou</h3>
+        <p>Terasa u golfového jezera, klidná lokace, pracovní stůl</p>
+        <div class="room-footer">
+          <div class="price">od <strong>1 890</strong> Kč/noc</div>
+          <a href="#" class="btn-detail">Detail &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card fade-up">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Junior Suite" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3>Junior Suite</h3>
+        <p>Prostorný apartmán s balkónem a panoramatickým výhledem</p>
+        <div class="room-footer">
+          <div class="price">od <strong>3 990</strong> Kč/noc</div>
+          <a href="#" class="btn-detail">Detail &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences section-padding" id="experiences">
+  <div class="section-label fade-up">Zážitky</div>
+  <h2 class="section-title fade-up">Co vás u nás čeká</h2>
+  <div class="exp-grid">
+    <div class="exp-card fade-up">
+      <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=600&q=80" alt="Golf" loading="lazy">
+      <div class="overlay">
+        <h3>Golf</h3>
+        <p>18jamkové hřiště Sand Martin's Holes přímo u hotelu</p>
+      </div>
+    </div>
+    <div class="exp-card fade-up">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbec6d?w=600&q=80" alt="Wellness" loading="lazy">
+      <div class="overlay">
+        <h3>Wellness & Spa</h3>
+        <p>Finská sauna, slaný bazén s protiproudem, thajské masáže</p>
+      </div>
+    </div>
+    <div class="exp-card fade-up">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurace" loading="lazy">
+      <div class="overlay">
+        <h3>Gastronomie</h3>
+        <p>Mezinárodní kuchyně v několika prostorech restaurace</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities section-padding">
+  <div class="section-label fade-up">Vybavení</div>
+  <h2 class="section-title fade-up">Standardní vybavení pokojů</h2>
+  <div class="amenities-grid fade-up">
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
+      <span>LCD Televize</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/><circle cx="12" cy="12" r="4"/></svg>
+      <span>Klimatizace</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg>
+      <span>Minibar</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      <span>Trezor</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+      <span>WiFi zdarma</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="5" rx="1"/><rect x="1" y="16" width="22" height="5" rx="1"/><path d="M6 8v8M18 8v8"/></svg>
+      <span>Parking zdarma</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+      <span>Župan & pantofle</span>
+    </div>
+    <div class="amenity">
+      <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6v12M2 12h20"/></svg>
+      <span>Pracovní stůl</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Sand Martin</div>
+      <p>Moderní čtyřhvězdičkový hotel na golfovém hřišti, 5 km od centra Mladé Boleslavi. Ideální kombinace klidné přírody a městské dostupnosti.</p>
+    </div>
+    <div>
+      <h4>Navigace</h4>
+      <ul>
+        <li><a href="#">Hotel</a></li>
+        <li><a href="#">Pokoje</a></li>
+        <li><a href="#">Restaurace</a></li>
+        <li><a href="#">Wellness</a></li>
+        <li><a href="#">Golf</a></li>
+        <li><a href="#">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <p>Michalovice 72<br>293 01 Mladá Boleslav</p>
+      <p style="margin-top:12px">
+        <a href="tel:+420326214444">+420 326 214 444</a><br>
+        <a href="tel:+420607013117">+420 607 013 117</a>
+      </p>
+    </div>
+    <div>
+      <h4>Sociální sítě</h4>
+      <p><a href="#">Facebook</a><br><a href="#">Instagram</a></p>
+      <h4 style="margin-top:24px">Newsletter</h4>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Váš e-mail">
+        <button>Odebírat</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Hotel Sand Martin, Mladá Boleslav. Všechna práva vyhrazena.
+  </div>
+</footer>
+
+<script>
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const navEl = document.getElementById('nav');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  navEl.classList.toggle('menu-open');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+function closeMenu() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('active');
+  navEl.classList.remove('menu-open');
+  document.body.style.overflow = '';
+}
+
+// Sticky nav
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Animate stats
+const statObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.num').forEach(n => {
+        const end = parseInt(n.textContent);
+        let start = 0;
+        const step = Math.max(1, Math.ceil(end / 40));
+        const timer = setInterval(() => {
+          start += step;
+          if (start >= end) { n.textContent = end; clearInterval(timer); }
+          else n.textContent = start;
+        }, 30);
+      });
+      statObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stats').forEach(el => statObs.observe(el));
+</script>
+</body>
+</html>
